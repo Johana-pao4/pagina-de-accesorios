@@ -1,0 +1,8 @@
+.git
+.gitignore
+.env
+*.log
+db_data/
+node_modules/
+.vscode/
+.idea/

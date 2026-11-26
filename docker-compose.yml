@@ -1,0 +1,62 @@
+services:
+  web:
+    build: .
+    container_name: edcin_web
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: ${DB_NAME:-edcin_mobile_db}
+      DB_USER: ${DB_USER:-edcin_user}
+      DB_PASSWORD: ${DB_PASSWORD:-edcin_pass}
+      WHATSAPP_NUMBER: ${WHATSAPP_NUMBER:-51987654321}
+      TZ: America/Lima
+    depends_on:
+      db:
+        condition: service_healthy
+    # Bind mount para desarrollo: los cambios en el código se ven sin reconstruir.
+    volumes:
+      - ./:/var/www/html
+    restart: unless-stopped
+
+  db:
+    image: mysql:8.0
+    container_name: edcin_db
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpass}
+      MYSQL_DATABASE: ${DB_NAME:-edcin_mobile_db}
+      MYSQL_USER: ${DB_USER:-edcin_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-edcin_pass}
+      TZ: America/Lima
+    ports:
+      - "127.0.0.1:${MYSQL_PORT:-3308}:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      # El script .sh ajusta el nombre de BD según MYSQL_DATABASE antes de importar.
+      - ./docker/mysql-init.sh:/docker-entrypoint-initdb.d/00-init.sh:ro
+      - ./database.sql:/docker-entrypoint-initdb.d/01-init.sql.template:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$${MYSQL_ROOT_PASSWORD} --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest
+    container_name: edcin_phpmyadmin
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      UPLOAD_LIMIT: 10M
+    ports:
+      - "127.0.0.1:${PMA_PORT:-8083}:80"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  db_data:

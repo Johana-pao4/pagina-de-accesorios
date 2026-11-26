@@ -1,0 +1,112 @@
+/* Tema verde EDCIN Mobile: se aplica después de Bootstrap en todas las pantallas. */
+:root {
+    --edcin-verde-oscuro: #0b5d3b;
+    --edcin-verde: #12805c;
+    --edcin-verde-claro: #2eaa72;
+    --edcin-lima: #7cb342;
+    --edcin-suave: #e8f5ee;
+    --edcin-borde: #cbe8d8;
+}
+
+a {
+    color: var(--edcin-verde);
+}
+
+a:hover {
+    color: var(--edcin-verde-oscuro);
+}
+
+.btn-primary {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--edcin-verde);
+    --bs-btn-border-color: var(--edcin-verde);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #0f6f4e;
+    --bs-btn-hover-border-color: #0b5d3b;
+    --bs-btn-focus-shadow-rgb: 46, 170, 114;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--edcin-verde-oscuro);
+    --bs-btn-active-border-color: var(--edcin-verde-oscuro);
+    --bs-btn-disabled-color: #fff;
+    --bs-btn-disabled-bg: var(--edcin-verde);
+    --bs-btn-disabled-border-color: var(--edcin-verde);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--edcin-verde);
+    --bs-btn-border-color: var(--edcin-verde);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--edcin-verde);
+    --bs-btn-hover-border-color: var(--edcin-verde);
+    --bs-btn-focus-shadow-rgb: 46, 170, 114;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--edcin-verde-oscuro);
+    --bs-btn-active-border-color: var(--edcin-verde-oscuro);
+}
+
+.btn-warning {
+    --bs-btn-color: #0b5d3b;
+    --bs-btn-bg: var(--edcin-lima);
+    --bs-btn-border-color: var(--edcin-lima);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #689f38;
+    --bs-btn-hover-border-color: #689f38;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #558b2f;
+    --bs-btn-active-border-color: #558b2f;
+}
+
+.btn-success,
+.btn-outline-success:hover,
+.btn-outline-success:focus,
+.btn-outline-success:active {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #0f6f4e;
+    --bs-btn-border-color: #0f6f4e;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #0b5d3b;
+    --bs-btn-hover-border-color: #0b5d3b;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #08482f;
+    --bs-btn-active-border-color: #08482f;
+}
+
+.btn-outline-success {
+    --bs-btn-color: #0f6f4e;
+    --bs-btn-border-color: #0f6f4e;
+}
+
+.btn-info,
+.btn-outline-info:hover {
+    --bs-btn-color: #0b5d3b;
+    --bs-btn-bg: var(--edcin-suave);
+    --bs-btn-border-color: var(--edcin-borde);
+}
+
+.bg-success,
+.bg-info {
+    --bs-bg-opacity: 1;
+    background-color: rgba(18, 128, 92, var(--bs-bg-opacity)) !important;
+}
+
+.bg-primary {
+    --bs-bg-opacity: 1;
+    background-color: rgba(11, 93, 59, var(--bs-bg-opacity)) !important;
+}
+
+.text-primary,
+.text-success {
+    --bs-text-opacity: 1;
+    color: rgba(18, 128, 92, var(--bs-text-opacity)) !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--edcin-verde-claro);
+    box-shadow: 0 0 0 .25rem rgba(46, 170, 114, .25);
+}
+
+.navbar-dark .navbar-nav .nav-link.active,
+.navbar-dark .navbar-nav .show > .nav-link {
+    color: #fff;
+}

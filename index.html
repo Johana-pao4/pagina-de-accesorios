@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>EDCIN Mobile | Accesorios para Celulares</title>
+    <link href="assets/vendor/bootstrap/bootstrap.min.css?v=2" rel="stylesheet">
+    <link rel="stylesheet" href="assets/theme-green.css?v=2">
+    <link rel="stylesheet" href="assets/vendor/fontawesome/all.min.css">
+    <link rel="stylesheet" href="style.css?v=2">
+    <style>
+        header .logo img { max-height: 48px; width: auto; border-radius: 6px; object-fit: contain; }
+        .empresa-brand { display: flex; flex-direction: column; align-items: center; margin-bottom: 1.5rem; }
+        .empresa-brand img { max-width: 140px; height: auto; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,.12); margin-bottom: 1rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="#inicio" class="logo"><img src="logo.jpg" alt="EDCIN Mobile" onerror="this.onerror=null;this.src='assets/logo.svg';"></a>
+    <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+    <nav id="nav">
+        <a href="#inicio">Inicio</a>
+        <a href="#quienes-somos">Quiénes Somos</a>
+        <a href="#productos">Productos</a>
+        <a href="#categorias">Categorías</a>
+        <a href="#servicio">Servicio técnico</a>
+        <a href="#newsletter">Promociones</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+    <button type="button" class="cart-icon" id="cart-icon" data-bs-toggle="modal" data-bs-target="#modalCarritoPublico">
+        <i class="fas fa-shopping-cart"></i><span class="cart-count" id="cart-count">0</span>
+    </button>
+</header>
+
+<section class="banner" id="inicio">
+    <h1>Accesorios para Celulares</h1>
+    <p>Fundas, cargadores, audífonos, smartwatches y mucho más.</p>
+    <div class="banner-actions">
+        <button type="button" id="btn-comprar">Comprar Ahora</button>
+        <button type="button" class="btn-servicio" id="btn-servicio">Servicio Técnico</button>
+    </div>
+</section>
+
+<section class="empresa" id="quienes-somos">
+    <div class="empresa-brand">
+        <img src="logo.jpg" alt="Logo EDCIN Mobile" onerror="this.onerror=null;this.src='assets/logo.svg';">
+        <h2>Quiénes Somos</h2>
+    </div>
+    <p class="empresa-intro">En <strong>EDCIN Mobile</strong> somos especialistas en tecnología móvil. Acompañamos a nuestros clientes en cada decisión tecnológica: desde elegir el accesorio ideal hasta mantener su equipo en óptimas condiciones.</p>
+    <div class="empresa-grid">
+        <article class="empresa-card">
+            <div class="empresa-icon"><i class="fas fa-users"></i></div>
+            <h3>Quiénes Somos</h3>
+            <p>Somos una empresa peruana ubicada en Lima dedicada a la venta de accesorios para celulares y servicio técnico especializado. Ofrecemos fundas, cargadores, audífonos, smartwatches y reparaciones garantizadas.</p>
+        </article>
+        <article class="empresa-card">
+            <div class="empresa-icon"><i class="fas fa-bullseye"></i></div>
+            <h3>Misión</h3>
+            <p>Brindar accesorios tecnológicos de alta calidad y reparaciones confiables que mantengan a nuestros clientes siempre conectados, con atención cercana, precios justos y soluciones rápidas.</p>
+        </article>
+        <article class="empresa-card">
+            <div class="empresa-icon"><i class="fas fa-eye"></i></div>
+            <h3>Visión</h3>
+            <p>Consolidarnos como una marca referente en accesorios móviles y servicio técnico en todo el Perú, reconocidos por nuestra confianza, innovación y excelencia en cada atención.</p>
+        </article>
+    </div>
+</section>
+
+<section class="productos" id="productos">
+    <h2>Productos Destacados</h2>
+    <div class="contenedor" id="lista-productos-publicos"></div>
+</section>
+
+<section class="categorias" id="categorias">
+    <h2>Categorías</h2>
+    <div class="cat" id="categorias-lista">
+        <button type="button" class="cat-btn active" data-categoria="Todos">✨ Todos</button>
+        <button type="button" class="cat-btn" data-categoria="Fundas">📱 Fundas</button>
+        <button type="button" class="cat-btn" data-categoria="Protección">🛡 Protector</button>
+        <button type="button" class="cat-btn" data-categoria="Audio">🎧 Audífonos</button>
+        <button type="button" class="cat-btn" data-categoria="Cargadores">⚡ Cargadores</button>
+        <button type="button" class="cat-btn" data-categoria="Cables">🔌 Cables</button>
+        <button type="button" class="cat-btn" data-categoria="Smartwatch">⌚ Smart Watch</button>
+        <button type="button" class="cat-btn" data-categoria="Almacenamiento">💾 Almacenamiento</button>
+        <button type="button" class="cat-btn" data-categoria="Adaptadores">🔄 Adaptadores</button>
+        <button type="button" class="cat-btn" data-categoria="Accesorios">🧩 Accesorios</button>
+    </div>
+</section>
+
+<section class="servicio" id="servicio">
+    <h2>Servicio Técnico</h2>
+    <div class="servicio-grid">
+        <div class="servicio-info">
+            <h3>Reparamos tu equipo</h3>
+            <p>Registra tu celular o tablet y te contactaremos para el diagnóstico y la cotización.</p>
+            <ul>
+                <li><i class="fas fa-check-circle"></i> Revisión y diagnóstico</li>
+                <li><i class="fas fa-check-circle"></i> Reparación de pantalla, batería y más</li>
+                <li><i class="fas fa-check-circle"></i> Seguimiento de tu orden por ticket</li>
+            </ul>
+            <a href="#form-servicio" class="btn btn-warning fw-bold">Solicitar reparación</a>
+        </div>
+        <form class="servicio-form" id="form-servicio" novalidate>
+            <h4 class="mb-3">Registrar equipo</h4>
+            <div class="row g-2">
+                <div class="col-md-6"><label class="form-label small" for="serv-cliente">Nombre</label><input class="form-control form-control-sm" id="serv-cliente" type="text" required></div>
+                <div class="col-md-6"><label class="form-label small" for="serv-telefono">Teléfono / WhatsApp</label><input class="form-control form-control-sm" id="serv-telefono" type="tel" required></div>
+                <div class="col-md-6"><label class="form-label small" for="serv-modelo">Modelo del equipo</label><input class="form-control form-control-sm" id="serv-modelo" type="text" required></div>
+                <div class="col-md-6"><label class="form-label small" for="serv-imei">IMEI / Serie</label><input class="form-control form-control-sm" id="serv-imei" type="text"></div>
+                <div class="col-md-6"><label class="form-label small" for="serv-clave">Patrón / clave</label><input class="form-control form-control-sm" id="serv-clave" type="text"></div>
+                <div class="col-12"><label class="form-label small" for="serv-falla">¿Qué le pasa?</label><textarea class="form-control form-control-sm" id="serv-falla" rows="3" required></textarea></div>
+            </div>
+            <button type="submit" class="btn btn-primary w-100 mt-3 fw-bold" id="serv-enviar"><i class="fas fa-wrench"></i> Registrar mi equipo</button>
+            <p class="servicio-msg" id="servicio-msg"></p>
+            <a id="servicio-wa" class="btn btn-success w-100 d-none" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Notificar por WhatsApp</a>
+        </form>
+    </div>
+</section>
+
+<section class="testimonios" id="testimonios">
+    <h2>Lo que dicen nuestros clientes</h2>
+    <div class="test-container">
+        <div class="test-card"><div class="stars">★★★★★</div><p>"Excelente calidad y rápido envío. Recomendado."</p><h4>— Carlos M.</h4></div>
+        <div class="test-card"><div class="stars">★★★★★</div><p>"Los productos son originales y los precios son los mejores."</p><h4>— Andrea L.</h4></div>
+        <div class="test-card"><div class="stars">★★★★☆</div><p>"Muy buena atención al cliente, volveré a comprar."</p><h4>— Pedro G.</h4></div>
+    </div>
+</section>
+
+<section class="newsletter" id="newsletter">
+    <h2>Suscríbete para recibir ofertas</h2>
+    <form class="news-form" id="newsletter-form">
+        <input type="email" id="newsletter-email" placeholder="Tu correo electrónico" required>
+        <button type="submit">Suscribirme</button>
+    </form>
+    <p class="newsletter-msg" id="newsletter-msg"></p>
+</section>
+
+<footer id="contacto">
+    <div class="footer-grid">
+        <div>
+            <img src="logo.jpg" alt="EDCIN Mobile" style="max-height:45px;border-radius:6px;margin-bottom:10px;" onerror="this.style.display='none'">
+            <h3>EDCIN Mobile</h3>
+            <p>Venta de accesorios para celulares y servicio técnico.</p>
+            <div class="social">
+                <a href="https://facebook.com" target="_blank" rel="noopener"><i class="fab fa-facebook"></i></a>
+                <a href="https://instagram.com" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
+                <a id="wa-footer" href="https://wa.me/51987654321" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://tiktok.com" target="_blank" rel="noopener"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+        <div>
+            <h4>Enlaces</h4>
+            <a href="#inicio">Inicio</a>
+            <a href="#quienes-somos">Quiénes Somos</a>
+            <a href="#productos">Productos</a>
+            <a href="#categorias">Categorías</a>
+            <a href="#servicio">Servicio técnico</a>
+        </div>
+        <div>
+            <h4>Contacto</h4>
+            <p><i class="fab fa-whatsapp"></i> WhatsApp: 987654321</p>
+            <p><i class="fas fa-envelope"></i> ventas@edcinmobile.com</p>
+            <p><i class="fas fa-map-marker-alt"></i> Lima, Perú</p>
+            <p><a href="http://localhost:8080/login.php" data-server-url="login.php" class="footer-login">Acceso al sistema →</a></p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2026 EDCIN Mobile. Todos los derechos reservados.</p>
+        <button type="button" id="comprarAhora">Comprar Ahora</button>
+    </div>
+</footer>
+
+<div class="modal fade" id="modalCarritoPublico" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fas fa-shopping-cart"></i> Tu carrito</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <ul id="carrito-publico-items" class="list-group mb-3"></ul>
+                <h5 class="text-end fw-bold">Total: S/ <span id="carrito-publico-total">0.00</span></h5>
+                <div class="row g-2 mt-3">
+                    <div class="col-sm-7"><label class="form-label small" for="compra-cliente">Nombre para la boleta</label><input type="text" class="form-control form-control-sm" id="compra-cliente" placeholder="Cliente General"></div>
+                    <div class="col-sm-5"><label class="form-label small" for="compra-metodo">Método de pago</label><select class="form-select form-select-sm" id="compra-metodo"><option>Efectivo</option><option>Tarjeta</option><option>Yape/Plin</option><option>Transferencia</option></select></div>
+                </div>
+                <div id="compra-resultado" class="alert d-none mt-3"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-danger me-auto" id="vaciar-carrito">Vaciar</button>
+                <button type="button" class="btn btn-primary" id="finalizar-compra"><i class="fas fa-check"></i> Finalizar compra</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="contacto-flotante">
+    <a id="btn-telefono" class="btn-flotante telefonico" href="tel:+51987654321"><i class="fas fa-phone"></i><span class="tip">Llámanos</span></a>
+    <a id="btn-whatsapp" class="btn-flotante whatsapp" href="https://wa.me/51987654321" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i><span class="tip">WhatsApp</span></a>
+</div>
+
+<div id="toast" class="toast-msg"></div>
+
+<script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script>
+const KEY_CARRITO = 'edcin_carrito';
+let telefonoWhatsapp = '51987654321';
+let telefonoTexto = '+51 987 654 321';
+const esServidor = location.protocol === 'http:' || location.protocol === 'https:';
+const urlServicio = r => (esServidor ? '/' : 'http://localhost:8080/') + String(r).replace(/^\/+/, '');
+
+document.querySelectorAll('[data-server-url]').forEach(el => {
+    el.href = urlServicio(el.dataset.serverUrl);
+});
+
+const catalogoBase = [
+    {id: 1, nombre: 'Funda Silicona MagSafe iPhone 15', categoria: 'Fundas', imagen: 'funda.jpg', precio: '30.00', badge: 'Nuevo'},
+    {id: 2, nombre: 'Mica Hidrogel Anti-Espía', categoria: 'Protección', imagen: 'mica.jpg', precio: '20.00', badge: 'Oferta'},
+    {id: 3, nombre: 'Audífonos Bluetooth TWS Pro', categoria: 'Audio', imagen: 'auriculares.jpg', precio: '75.00', badge: ''},
+    {id: 4, nombre: 'Cargador Rápido USB-C 25W', categoria: 'Cargadores', imagen: 'cargador.jpg', precio: '45.00', badge: 'Más vendido'}
+];
+
+let carrito = {};
+try { carrito = JSON.parse(localStorage.getItem(KEY_CARRITO) || '{}') || {}; } catch (e) {}
+let catalogoCompleto = catalogoBase.slice();
+let categoriaActiva = 'Todos';
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const urlImagen = n => esc(encodeURI(String(n || 'funda.jpg').trim().replace(/^\/+/, '')));
+
+function toast(m) {
+    const el = document.getElementById('toast');
+    el.textContent = m;
+    el.classList.add('visible');
+    clearTimeout(toast.t);
+    toast.t = setTimeout(() => el.classList.remove('visible'), 2500);
+}
+
+function renderProductos(prods) {
+    const lista = document.getElementById('lista-productos-publicos');
+    if (!prods.length) {
+        lista.innerHTML = '<p class="text-muted text-center w-100">No hay productos en esta categoría.</p>';
+        return;
+    }
+    lista.innerHTML = prods.map(p => `
+        <article class="product-card">
+            <img src="${urlImagen(p.imagen)}" alt="${esc(p.nombre)}" loading="lazy">
+            ${p.badge ? `<div class="producto-badge">${esc(p.badge)}</div>` : ''}
+            <h3>${esc(p.nombre)}</h3>
+            <p class="precio">S/ ${Number(p.precio).toFixed(2)}</p>
+            <button type="button" class="add-cart"
+                    data-id="${p.id}"
+                    data-nombre="${esc(p.nombre)}"
+                    data-precio="${p.precio}"
+                    data-imagen="${esc(p.imagen)}">Agregar al carrito</button>
+        </article>
+    `).join('');
+    actualizarBotonesProducto();
+}
+
+// El botón del producto queda en "Comprado" mientras esté en el carrito.
+function actualizarBotonesProducto() {
+    document.querySelectorAll('.add-cart').forEach(btn => {
+        const comprado = Boolean(carrito[String(btn.dataset.id)]);
+        btn.classList.toggle('comprado', comprado);
+        btn.textContent = comprado ? '✓ Comprado' : 'Agregar al carrito';
+    });
+}
+
+function normalizarProducto(p) {
+    return {
+        id: p.id,
+        nombre: p.nombre,
+        categoria: p.categoria || 'Accesorios',
+        imagen: p.imagen || 'funda.jpg',
+        precio: Number(p.precio || 0).toFixed(2),
+        badge: p.destacado ? 'Destacado' : ''
+    };
+}
+
+function aplicarFiltro() {
+    const prods = categoriaActiva === 'Todos'
+        ? catalogoCompleto
+        : catalogoCompleto.filter(p => p.categoria === categoriaActiva);
+    renderProductos(prods);
+}
+
+async function cargarCatalogo() {
+    aplicarFiltro();
+    try {
+        const res = await fetch(urlServicio('api/productos.php?accion=catalogo'));
+        if (!res.ok) throw new Error('Catálogo no disponible');
+        const datos = await res.json();
+        if (Array.isArray(datos) && datos.length) {
+            catalogoCompleto = datos.map(normalizarProducto);
+            aplicarFiltro();
+        }
+    } catch (err) {
+        console.warn('Usando catálogo de respaldo:', err.message);
+    }
+}
+
+document.getElementById('lista-productos-publicos').addEventListener('click', e => {
+    const btn = e.target.closest('.add-cart');
+    if (!btn) return;
+    agregarAlCarrito(btn.dataset.id, btn.dataset.nombre, btn.dataset.precio, btn.dataset.imagen);
+});
+
+document.querySelectorAll('.cat-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        categoriaActiva = btn.dataset.categoria;
+        aplicarFiltro();
+    });
+});
+
+function guardarCarrito() {
+    localStorage.setItem(KEY_CARRITO, JSON.stringify(carrito));
+    actualizarContador();
+    renderCarrito();
+}
+
+function actualizarContador() {
+    const total = Object.values(carrito).reduce((acc, i) => acc + i.cantidad, 0);
+    document.getElementById('cart-count').textContent = total;
+}
+
+function agregarAlCarrito(id, nombre, precio, imagen) {
+    const key = String(id);
+    if (carrito[key]) carrito[key].cantidad++;
+    else carrito[key] = {id: Number(id), nombre, precio: Number(precio), imagen, cantidad: 1};
+    guardarCarrito();
+    toast('Comprado y agregado al carrito');
+}
+
+function cambiarCantidad(id, delta) {
+    const key = String(id);
+    if (!carrito[key]) return;
+    carrito[key].cantidad += delta;
+    if (carrito[key].cantidad <= 0) delete carrito[key];
+    guardarCarrito();
+}
+
+function renderCarrito() {
+    const items = Object.values(carrito);
+    let total = 0;
+    document.getElementById('carrito-publico-items').innerHTML = items.map(i => {
+        total += i.precio * i.cantidad;
+        return `<li class="list-group-item d-flex justify-content-between align-items-center gap-2">
+            <div class="d-flex align-items-center gap-2">
+                <img class="carrito-thumb" src="${urlImagen(i.imagen)}" alt="">
+                <div><strong>${esc(i.nombre)}</strong><br><small>S/ ${Number(i.precio).toFixed(2)} c/u</small></div>
+            </div>
+            <div class="text-end">
+                <div class="btn-group btn-group-sm" role="group">
+                    <button type="button" class="btn btn-outline-secondary" onclick="cambiarCantidad(${i.id}, -1)">−</button>
+                    <span class="px-2">${i.cantidad}</span>
+                    <button type="button" class="btn btn-outline-secondary" onclick="cambiarCantidad(${i.id}, 1)">+</button>
+                </div>
+                <div class="fw-bold">S/ ${(i.precio * i.cantidad).toFixed(2)}</div>
+            </div>
+        </li>`;
+    }).join('') || '<li class="list-group-item text-muted">Tu carrito está vacío.</li>';
+    document.getElementById('carrito-publico-total').textContent = total.toFixed(2);
+    actualizarBotonesProducto();
+}
+
+document.getElementById('cart-icon').addEventListener('click', renderCarrito);
+
+function mensajePedido(items, cliente) {
+    const lineas = items.map(i =>
+        `- ${i.cantidad} x ${i.nombre} (S/ ${(i.precio * i.cantidad).toFixed(2)})`
+    );
+    const total = items.reduce((acc, i) => acc + i.precio * i.cantidad, 0);
+    return `Hola EDCIN Mobile, quiero confirmar esta compra:\n${lineas.join('\n')}\n`
+         + `Total: S/ ${total.toFixed(2)}\nCliente: ${cliente}`;
+}
+
+function urlWhatsapp(mensaje) {
+    return 'https://wa.me/' + telefonoWhatsapp + '?text=' + encodeURIComponent(mensaje);
+}
+
+async function finalizarCompra() {
+    const resultado = document.getElementById('compra-resultado');
+    const boton = document.getElementById('finalizar-compra');
+    const items = Object.values(carrito);
+
+    if (!items.length) {
+        toast('Tu carrito está vacío');
+        return;
+    }
+
+    const cliente = document.getElementById('compra-cliente').value.trim() || 'Cliente General';
+    const metodo  = document.getElementById('compra-metodo').value;
+    resultado.className = 'alert d-none';
+
+    const textoBoton = boton.innerHTML;
+    boton.disabled = true;
+    boton.textContent = 'Registrando compra…';
+
+    // Se abre durante el clic para que el navegador no lo bloquee como popup.
+    let ventanaBoleta = null;
+    try { ventanaBoleta = window.open('', '_blank'); } catch (err) { ventanaBoleta = null; }
+    if (ventanaBoleta) {
+        ventanaBoleta.document.write(
+            '<p style="font:16px Segoe UI;color:#0b5d3b;padding:24px">Generando boleta…</p>'
+        );
+    }
+
+    try {
+        const res = await fetch(urlServicio('api/productos.php?accion=vender_publico'), {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                cliente,
+                metodo_pago: metodo,
+                items: items.map(i => ({id: i.id, cantidad: i.cantidad}))
+            })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.status !== 'ok') {
+            throw new Error(data.mensaje || 'No se pudo registrar la compra.');
+        }
+
+        carrito = {};
+        guardarCarrito();
+
+        const urlBoleta = urlServicio(
+            data.boleta_url || ('boleta.php?correlativo=' + encodeURIComponent(data.correlativo))
+        );
+
+        resultado.className = 'alert alert-success py-3';
+        resultado.innerHTML = '<strong class="fs-5 d-block mb-1">¡Compra realizada!</strong>'
+            + `<span>N° ${esc(data.correlativo)} · Total S/ ${Number(data.total).toFixed(2)}</span>`
+            + '<div class="d-grid gap-2 mt-3">'
+            + '<a id="link-boleta-publica" class="btn btn-success" tabindex="0" href="#"><i class="fas fa-file-invoice"></i> Ver boleta aquí</a>'
+            + '<a id="link-boleta-nueva" class="btn btn-outline-success" tabindex="0" href="#" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Abrir en otra pestaña</a>'
+            + '</div>';
+        const enlaceBoleta = document.getElementById('link-boleta-publica');
+        enlaceBoleta.href = urlBoleta;
+        document.getElementById('link-boleta-nueva').href = urlBoleta;
+        resultado.scrollIntoView({behavior: 'smooth', block: 'center'});
+        enlaceBoleta.focus();
+        toast('Compra registrada: ' + data.correlativo);
+
+        if (ventanaBoleta) {
+            ventanaBoleta.location.href = urlBoleta;
+        } else {
+            // Si el navegador bloqueó la ventana, el botón verde queda visible.
+            window.open(urlBoleta, '_blank');
+        }
+    } catch (err) {
+        if (ventanaBoleta) ventanaBoleta.close();
+        if (!esServidor) {
+            resultado.className = 'alert alert-warning';
+            resultado.innerHTML = 'No se pudo conectar con el servidor local. Abre '
+                + '<a class="alert-link" href="http://localhost:8080/index.html">la tienda en el servidor</a> '
+                + 'o <a id="wa-compra" class="alert-link" target="_blank" rel="noopener">envía el pedido por WhatsApp</a>.';
+            document.getElementById('wa-compra').href = urlWhatsapp(mensajePedido(items, cliente));
+        } else {
+            resultado.className = 'alert alert-danger';
+            resultado.textContent = err.message || 'No se pudo registrar la compra.';
+        }
+    } finally {
+        boton.disabled = false;
+        boton.innerHTML = textoBoton;
+    }
+}
+
+function mensajeServicio(datos) {
+    return `Hola EDCIN Mobile, quiero registrar mi equipo:\n`
+         + `Cliente: ${datos.cliente}\nTeléfono: ${datos.telefono}\n`
+         + `Equipo: ${datos.modelo}\nFalla: ${datos.falla}\n`
+         + `IMEI/Serie: ${datos.imei || '-'}\nClave/patrón: ${datos.clave || '-'}`;
+}
+
+async function enviarServicio(e) {
+    e.preventDefault();
+    const msg  = document.getElementById('servicio-msg');
+    const btn  = document.getElementById('serv-enviar');
+    const wa   = document.getElementById('servicio-wa');
+    const datos = {
+        cliente: document.getElementById('serv-cliente').value.trim(),
+        telefono: document.getElementById('serv-telefono').value.trim(),
+        modelo: document.getElementById('serv-modelo').value.trim(),
+        imei: document.getElementById('serv-imei').value.trim(),
+        clave: document.getElementById('serv-clave').value.trim(),
+        falla: document.getElementById('serv-falla').value.trim()
+    };
+
+    if (!datos.cliente || !datos.telefono || !datos.modelo || !datos.falla) {
+        msg.className = 'servicio-msg error';
+        msg.textContent = 'Completa nombre, teléfono, equipo y la falla.';
+        return;
+    }
+    if (datos.telefono.replace(/\D/g, '').length < 7) {
+        msg.className = 'servicio-msg error';
+        msg.textContent = 'Ingresa un teléfono válido.';
+        return;
+    }
+
+    msg.className = 'servicio-msg';
+    msg.textContent = '';
+    wa.classList.add('d-none');
+
+    const textoBoton = btn.innerHTML;
+    btn.disabled = true;
+    btn.textContent = 'Registrando equipo…';
+
+    try {
+        const res = await fetch(urlServicio('api/reparaciones.php?accion=solicitar'), {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                cliente_nombre: datos.cliente,
+                cliente_telefono: datos.telefono,
+                equipo_modelo: datos.modelo,
+                imei_serie: datos.imei,
+                patron_clave: datos.clave,
+                falla_reportada: datos.falla
+            })
+        });
+        const respuesta = await res.json().catch(() => ({}));
+        if (!res.ok || respuesta.status !== 'ok') {
+            throw new Error(respuesta.mensaje || 'No se pudo registrar el servicio.');
+        }
+
+        msg.className = 'servicio-msg success';
+        msg.innerHTML = `Orden <strong>${esc(respuesta.ticket)}</strong> registrada. Te contactaremos pronto.`;
+        wa.href = respuesta.whatsapp;
+        wa.classList.remove('d-none');
+        e.target.reset();
+        toast('Servicio registrado: ' + respuesta.ticket);
+    } catch (err) {
+        if (!esServidor) {
+            msg.className = 'servicio-msg success';
+            msg.textContent = 'No se pudo conectar con el servidor. Envía tu solicitud por WhatsApp o abre la tienda en el servidor.';
+            wa.href = urlWhatsapp(mensajeServicio(datos));
+            wa.classList.remove('d-none');
+        } else {
+            msg.className = 'servicio-msg error';
+            msg.textContent = err.message || 'No se pudo registrar el servicio.';
+        }
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = textoBoton;
+    }
+}
+
+document.getElementById('finalizar-compra').addEventListener('click', finalizarCompra);
+document.getElementById('form-servicio').addEventListener('submit', enviarServicio);
+
+document.getElementById('btn-comprar').addEventListener('click', () => {
+    document.getElementById('productos').scrollIntoView({behavior: 'smooth'});
+});
+
+document.getElementById('btn-servicio').addEventListener('click', () => {
+    document.getElementById('servicio').scrollIntoView({behavior: 'smooth'});
+});
+
+document.getElementById('comprarAhora').addEventListener('click', () => {
+    document.getElementById('productos').scrollIntoView({behavior: 'smooth'});
+});
+
+document.getElementById('vaciar-carrito').addEventListener('click', () => {
+    carrito = {};
+    guardarCarrito();
+    document.getElementById('compra-resultado').className = 'alert d-none';
+});
+
+document.getElementById('btn-telefono').addEventListener('click', () => {
+    toast('Llámanos: ' + telefonoTexto);
+});
+
+document.getElementById('btn-whatsapp').addEventListener('click', () => {
+    toast('Abriendo WhatsApp…');
+});
+
+document.getElementById('newsletter-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const email = document.getElementById('newsletter-email').value.trim();
+    const msg = document.getElementById('newsletter-msg');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        msg.className = 'newsletter-msg error';
+        msg.textContent = 'Ingresa un correo electrónico válido.';
+        return;
+    }
+    msg.className = 'newsletter-msg success';
+    msg.textContent = '¡Listo! Te avisaremos sobre nuevas ofertas.';
+    e.target.reset();
+    toast('Suscripción registrada');
+});
+
+async function cargarConfigContacto() {
+    try {
+        const res = await fetch(urlServicio('api/config.php'));
+        if (!res.ok) return;
+        const cfg = await res.json();
+        if (cfg.whatsapp) {
+            telefonoWhatsapp = String(cfg.whatsapp).replace(/\D/g, '') || telefonoWhatsapp;
+        }
+        if (cfg.telefono) {
+            telefonoTexto = cfg.telefono;
+        }
+        if (cfg.whatsapp_url) {
+            document.getElementById('btn-whatsapp').href = cfg.whatsapp_url;
+            document.getElementById('wa-footer').href = cfg.whatsapp_url;
+        }
+    } catch (err) {
+        console.warn('Configuración de contacto no disponible:', err.message);
+    }
+}
+
+cargarConfigContacto();
+cargarCatalogo();
+actualizarContador();
+renderCarrito();
+</script>
